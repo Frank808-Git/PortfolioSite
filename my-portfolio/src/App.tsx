@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { 
   Mail, 
   Award, 
+  ExternalLink,
   GraduationCap
 } from 'lucide-react';
 
@@ -30,6 +31,7 @@ interface Project {
   description: string;
   tags: string[];
   github: string;
+  demo?: string;
 }
 
 interface Experience {
@@ -45,6 +47,15 @@ export default function App() {
   const [projectFilter, setProjectFilter] = useState<string>('all');
 
   const projects: Project[] = [
+    {
+      id: 'life-dashboard',
+      title: 'Life Dashboard',
+      category: 'web',
+      description: 'A private page that shows my week, who is waiting on me, and what is due. It syncs Gmail, Google Calendar, Canvas and Slack every 15 minutes with read-only code, encrypts Google tokens, and checks every login twice. The public demo runs the same code on invented data.',
+      tags: ['TypeScript', 'Cloudflare Workers', 'D1 (SQLite)', 'OAuth', 'Vitest'],
+      github: 'https://github.com/Frank808-Git/life-dashboard',
+      demo: 'https://life-dashboard-demo.frankyeh808.workers.dev'
+    },
     {
       id: 'bloomscroll',
       title: 'bloomscroll',
@@ -319,13 +330,16 @@ export default function App() {
                       ))}
                     </div>
                   </div>
-                  {/*
-                  <div className="pt-4 mt-4 border-t border-slate-700/40 flex gap-3">
-                    <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-sky-400 transition-colors">
-                      <GithubIcon size={14} /> View Code
-                    </a>
-                  </div>
-                  */}
+                  {project.demo && (
+                    <div className="pt-4 mt-4 border-t border-slate-700/40 flex gap-4">
+                      <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-sky-400 transition-colors">
+                        <ExternalLink size={14} /> Try the demo
+                      </a>
+                      <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-sky-400 transition-colors">
+                        <GithubIcon size={14} /> View code
+                      </a>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
