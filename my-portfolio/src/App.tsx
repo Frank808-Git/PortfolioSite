@@ -30,7 +30,7 @@ interface Project {
   category: 'web' | 'embedded' | 'data' | 'software' | 'education' | 'hardware';
   description: string;
   tags: string[];
-  github: string;
+  github?: string;
   demo?: string;
 }
 
@@ -62,79 +62,70 @@ export default function App() {
       category: 'web',
       description: 'A React + TypeScript Chrome extension utilizing on-device computer vision models to detect excessive phone scrolling and automatically trigger charity donations via Stripe. Implemented custom image stability logic and URL blacklists to eliminate false triggers.',
       tags: ['TypeScript', 'React', 'Vite', 'MediaPipe', 'Stripe API'],
-      github: 'https://github.com/Frank808-Git'
+      github: 'https://github.com/Frank808-Git/bloomscroll'
     },
     {
       id: 'tah-control',
       title: 'Total Artificial Heart (TAH) Control System',
       category: 'embedded',
       description: 'Closed-loop PID algorithm programmed in C on an ESP32 microcontroller to execute real-time cardiac metric tracking and stabilize flow rates within 2% under varying head pressures.',
-      tags: ['C', 'ESP32', 'Embedded Systems', 'PID Control', 'Sensors'],
-      github: 'https://github.com/Frank808-Git'
+      tags: ['C', 'ESP32', 'Embedded Systems', 'PID Control', 'Sensors']
     },
     {
       id: 'avionics-ground',
       title: 'Avionics Telemetry & RF Ground Station',
       category: 'embedded',
       description: 'A PyQt GUI application with a Python backend to maintain 10,000+ ft telemetry link over half-duplex LoRa. Redesigned the RF protocol with interleaved burst logic to guarantee 99% packet delivery.',
-      tags: ['Python', 'PyQt', 'LoRa RF', 'Telemetry'],
-      github: 'https://github.com/Frank808-Git'
+      tags: ['Python', 'PyQt', 'LoRa RF', 'Telemetry']
     },
     {
       id: 'data-automation',
       title: 'Test Performance Data Automation Engine',
       category: 'data',
       description: 'Automated Python application parsing 10,000+ student exam records to accelerate analytics throughput by 85% and pinpoint key learning gaps across curriculum topics.',
-      tags: ['Python', 'pandas', 'NumPy', 'Data Analytics'],
-      github: 'https://github.com/Frank808-Git'
+      tags: ['Python', 'pandas', 'NumPy', 'Data Analytics']
     },
     {
       id: 'kitsilano-summer-camp',
       title: 'Kitsilano Neighbourhood House Summer Camp',
       category: 'education',
       description: 'Founded and developed a summer camp program in partnership with a local non-profit to serve underprivileged youth, directing activities for over 50 children and designing hands-on science experiments to teach foundational STEM concepts.',
-      tags: ['Program Development', 'STEM Education', 'Community Outreach', 'Leadership', 'Curriculum Design'],
-      github: 'https://github.com/Frank808-Git'
+      tags: ['Program Development', 'STEM Education', 'Community Outreach', 'Leadership', 'Curriculum Design']
     },
     {
       id: 'direct-messaging-app',
       title: 'Direct Messaging Application',
       category: 'software',
       description: 'An end-to-end direct messaging application developed in Python utilizing Tkinter, Sockets, and JSON to provide seamless, real-time local network communication for 200+ students.',
-      tags: ['Python', 'Tkinter', 'Sockets', 'JSON', 'Visual Studio'],
-      github: 'https://github.com/Frank808-Git'
+      tags: ['Python', 'Tkinter', 'Sockets', 'JSON', 'Visual Studio']
     },
     {
       id: 'autonomous-rover',
       title: 'Autonomous Rover',
       category: 'embedded',
       description: 'Directed circuit and software design for an autonomous rover, programming an Arduino to integrate PixyCam and IR sensors, alongside assembling custom circuitry for motor control, servo steering, and a claw mechanism.',
-      tags: ['Arduino', 'Circuit Design', 'PixyCam', 'IR Sensors', 'Soldering'],
-      github: 'https://github.com/Frank808-Git'
+      tags: ['Arduino', 'Circuit Design', 'PixyCam', 'IR Sensors', 'Soldering']
     },
     {
       id: 'remote-control-rover',
       title: 'Remote Control Rover',
       category: 'hardware',
       description: 'Designed, assembled, and soldered the central circuitry for a competitive remote control rover, optimizing power consumption to increase uptime by 15% and tuning RC receiver signals for precise steering control.',
-      tags: ['Circuit Design', 'Soldering', 'RC Receiver', 'Power Optimization', 'Servo Control'],
-      github: 'https://github.com/Frank808-Git'
+      tags: ['Circuit Design', 'Soldering', 'RC Receiver', 'Power Optimization', 'Servo Control']
     },
     {
       id: 'theme-park-design-competition',
       title: 'Theme Park Engineering Design Competition',
       category: 'embedded',
       description: 'Designed safety and operational control systems for a theme park ride, programming sensors and telemetry software to manage ride timing, trigger motions, and execute emergency protocols for the Toronto Metropolitan University Thrill Design Competition.',
-      tags: ['Control Systems', 'Sensors', 'Telemetry', 'Safety Protocols', 'Systems Design'],
-      github: 'https://github.com/Frank808-Git'
+      tags: ['Control Systems', 'Sensors', 'Telemetry', 'Safety Protocols', 'Systems Design']
     },
     {
       id: 'manta-race',
       title: 'Side Scrolling Endless Runner "Manta Race"',
       category: 'software',
       description: 'Developed a fast-paced side-scrolling endless runner in Unity (C#) featuring procedural obstacle generation, modular object-oriented game mechanics, and integrated audio-visual effects, while coordinating version control via GitHub.',
-      tags: ['Unity', 'C#', 'Procedural Generation', 'Object-Oriented Design', 'GitHub'],
-      github: 'https://github.com/Frank808-Git'
+      tags: ['Unity', 'C#', 'Procedural Generation', 'Object-Oriented Design', 'GitHub']
     }
   ];
 
@@ -330,14 +321,18 @@ export default function App() {
                       ))}
                     </div>
                   </div>
-                  {project.demo && (
+                  {(project.demo || project.github) && (
                     <div className="pt-4 mt-4 border-t border-slate-700/40 flex gap-4">
-                      <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-sky-400 transition-colors">
-                        <ExternalLink size={14} /> Try the demo
-                      </a>
-                      <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-sky-400 transition-colors">
-                        <GithubIcon size={14} /> View code
-                      </a>
+                      {project.demo && (
+                        <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-sky-400 transition-colors">
+                          <ExternalLink size={14} /> Try the demo
+                        </a>
+                      )}
+                      {project.github && (
+                        <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-sky-400 transition-colors">
+                          <GithubIcon size={14} /> View code
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>
