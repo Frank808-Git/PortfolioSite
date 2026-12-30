@@ -70,7 +70,7 @@ export default function App() {
       id: 'bloomscroll',
       title: 'bloomscroll',
       category: 'web',
-      description: 'A React + TypeScript Chrome extension utilizing on-device computer vision models to detect excessive phone scrolling and automatically trigger charity donations via Stripe. Implemented custom image stability logic and URL blacklists to eliminate false triggers.',
+      description: 'A React + TypeScript Chrome extension utilizing on-device computer vision models to detect excessive phone scrolling and automatically trigger test-mode charity donations via Stripe. Implemented custom image stability logic and URL blacklists to eliminate false triggers.',
       tags: ['TypeScript', 'React', 'Vite', 'MediaPipe', 'Stripe API'],
       github: 'https://github.com/Frank808-Git/bloomscroll'
     },
