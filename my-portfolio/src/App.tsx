@@ -34,6 +34,16 @@ interface Project {
   demo?: string;
 }
 
+// Tag colour by kind of work: blue for software, green for hardware, purple for data and teaching
+const categoryFill: Record<Project['category'], string> = {
+  web: 'bg-storm-blue',
+  software: 'bg-storm-blue',
+  embedded: 'bg-storm-green',
+  hardware: 'bg-storm-green',
+  data: 'bg-storm-purple',
+  education: 'bg-storm-purple'
+};
+
 interface Experience {
   role: string;
   company: string;
@@ -217,22 +227,22 @@ export default function App() {
     : projects.filter(p => p.category === projectFilter);
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col font-sans">
-      <nav className="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+    <div className="min-h-screen bg-page text-ink flex flex-col font-sans">
+      <nav className="sticky top-0 z-50 bg-page/80 backdrop-blur-md border-b border-line">
         <div className="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
-          <span className="text-xl font-bold text-sky-400">Frank Yeh</span>
+          <span className="text-xl font-bold text-mist">Frank Yeh</span>
           <div className="flex gap-6">
             {(['home', 'projects', 'experience', 'skills'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`capitalize text-sm font-medium transition-colors pb-1 relative ${
-                  activeTab === tab ? 'text-sky-400' : 'text-slate-400 hover:text-slate-200'
+                  activeTab === tab ? 'text-mist' : 'text-quiet hover:text-ink'
                 }`}
               >
                 {tab}
                 {activeTab === tab && (
-                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-sky-400 rounded-full" />
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-mist rounded-full" />
                 )}
               </button>
             ))}
@@ -245,38 +255,38 @@ export default function App() {
           <div className="space-y-8">
             <div className="space-y-4">
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">Frank Yeh</h1>
-              <p className="text-xl text-sky-400 font-medium">Computer Science & Engineering Student at UC Irvine</p>
-              <p className="text-slate-400 max-w-2xl leading-relaxed">
+              <p className="text-xl text-mist font-medium">Computer Science & Engineering Student at UC Irvine</p>
+              <p className="text-quiet max-w-2xl leading-relaxed">
                 Building full-stack web applications, real-time RF communication links, and embedded control systems. Experienced in embedded microcontrollers (ESP32), Python data automation, and modern web frameworks.
               </p>
             </div>
 
             <div className="flex gap-4">
-              <a href="https://github.com/Frank808-Git" target="_blank" rel="noreferrer" className="p-2 bg-slate-800 rounded-lg hover:text-sky-400 border border-slate-700 transition-colors">
+              <a href="https://github.com/Frank808-Git" target="_blank" rel="noreferrer" className="p-2 bg-panel rounded-lg hover:bg-storm-blue border border-line transition-colors">
                 <GithubIcon size={20} />
               </a>
-              <a href="https://linkedin.com/in/frank-yeh" target="_blank" rel="noreferrer" className="p-2 bg-slate-800 rounded-lg hover:text-sky-400 border border-slate-700 transition-colors">
+              <a href="https://linkedin.com/in/frank-yeh" target="_blank" rel="noreferrer" className="p-2 bg-panel rounded-lg hover:bg-storm-blue border border-line transition-colors">
                 <LinkedinIcon size={20} />
               </a>
-              <a href="mailto:frankyeh808@gmail.com" className="p-2 bg-slate-800 rounded-lg hover:text-sky-400 border border-slate-700 transition-colors">
+              <a href="mailto:frankyeh808@gmail.com" className="p-2 bg-panel rounded-lg hover:bg-storm-blue border border-line transition-colors">
                 <Mail size={20} />
               </a>
             </div>
 
-            <div className="p-6 bg-slate-800/50 border border-slate-800 rounded-xl space-y-3">
-              <div className="flex items-center gap-2 text-sky-400 font-semibold">
+            <div className="p-6 bg-panel border border-line rounded-xl space-y-3">
+              <div className="flex items-center gap-2 text-mist font-semibold">
                 <GraduationCap size={20} />
                 <span>Education</span>
               </div>
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-bold text-lg">University of California, Irvine</h3>
-                  <p className="text-slate-400 text-sm">B.S. in Computer Science & Engineering | GPA: 3.835</p>
+                  <p className="text-quiet text-sm">B.S. in Computer Science & Engineering | GPA: 3.835</p>
                 </div>
-                <span className="text-slate-500 text-sm">Sep. 2023 – June 2027</span>
+                <span className="text-quiet text-sm">Sep. 2023 – June 2027</span>
               </div>
-              <div className="flex items-center gap-2 text-xs text-slate-300 pt-2">
-                <Award size={14} className="text-sky-400" />
+              <div className="flex items-center gap-2 text-xs text-ink pt-2">
+                <Award size={14} className="text-mist" />
                 <span>Honors: Dean's Honor List (7/9 quarters), Dean's Choice Award UCI Annual Engineering Design Review</span>
               </div>
             </div>
@@ -286,7 +296,7 @@ export default function App() {
         {activeTab === 'projects' && (
           <div className="space-y-6">
             <h2 className="text-2xl font-bold">Featured Projects</h2>
-            <div className="flex gap-2 border-b border-slate-800 pb-4">
+            <div className="flex gap-2 border-b border-line pb-4">
               {[
                 { label: 'All', value: 'all' },
                 { label: 'Web & Software', value: 'web' },
@@ -298,8 +308,8 @@ export default function App() {
                   onClick={() => setProjectFilter(f.value)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
                     projectFilter === f.value 
-                      ? 'bg-sky-400 text-slate-900 border-sky-400' 
-                      : 'border-slate-700 text-slate-400 hover:border-slate-500'
+                      ? 'bg-storm-blue text-ink border-storm-blue' 
+                      : 'border-line text-quiet hover:border-quiet'
                   }`}
                 >
                   {f.label}
@@ -309,27 +319,27 @@ export default function App() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {filteredProjects.map(project => (
-                <div key={project.id} className="bg-slate-800/50 border border-slate-700/60 rounded-xl p-5 flex flex-col justify-between hover:border-sky-400/50 transition-all">
+                <div key={project.id} className="bg-panel border border-line rounded-xl p-5 flex flex-col justify-between hover:border-storm-blue transition-all">
                   <div className="space-y-3">
-                    <h3 className="font-bold text-lg text-slate-100">{project.title}</h3>
-                    <p className="text-slate-400 text-sm leading-relaxed">{project.description}</p>
+                    <h3 className="font-bold text-lg text-ink">{project.title}</h3>
+                    <p className="text-quiet text-sm leading-relaxed">{project.description}</p>
                     <div className="flex flex-wrap gap-1.5 pt-2">
                       {project.tags.map(tag => (
-                        <span key={tag} className="text-xs font-medium bg-sky-400/10 text-sky-400 px-2 py-0.5 rounded">
+                        <span key={tag} className={`text-xs font-medium ${categoryFill[project.category]} text-ink px-2 py-0.5 rounded`}>
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
                   {(project.demo || project.github) && (
-                    <div className="pt-4 mt-4 border-t border-slate-700/40 flex gap-4">
+                    <div className="pt-4 mt-4 border-t border-line flex gap-4">
                       {project.demo && (
-                        <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-sky-400 transition-colors">
+                        <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-mist hover:text-ink transition-colors">
                           <ExternalLink size={14} /> Try the demo
                         </a>
                       )}
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-sky-400 transition-colors">
+                        <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-mist hover:text-ink transition-colors">
                           <GithubIcon size={14} /> View code
                         </a>
                       )}
@@ -344,16 +354,16 @@ export default function App() {
         {activeTab === 'experience' && (
           <div className="space-y-6">
             <h2 className="text-2xl font-bold">Experience</h2>
-            <div className="border-l-2 border-sky-400/30 pl-6 space-y-8 ml-2">
+            <div className="border-l-2 border-line pl-6 space-y-8 ml-2">
               {experiences.map((exp, idx) => (
                 <div key={idx} className="relative space-y-2">
-                  <span className="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-sky-400 ring-4 ring-slate-900" />
+                  <span className="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-storm-blue ring-4 ring-page" />
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center">
-                    <h3 className="font-bold text-lg text-slate-100">{exp.role}</h3>
-                    <span className="text-xs text-slate-500">{exp.period}</span>
+                    <h3 className="font-bold text-lg text-ink">{exp.role}</h3>
+                    <span className="text-xs text-quiet">{exp.period}</span>
                   </div>
-                  <p className="text-sm font-medium text-sky-400">{exp.company} • {exp.location}</p>
-                  <ul className="list-disc list-inside text-sm text-slate-400 space-y-1 pt-1">
+                  <p className="text-sm font-medium text-mist">{exp.company} • {exp.location}</p>
+                  <ul className="list-disc list-inside text-sm text-quiet space-y-1 pt-1">
                     {exp.bullets.map((bullet, bIdx) => (
                       <li key={bIdx}>{bullet}</li>
                     ))}
@@ -374,11 +384,11 @@ export default function App() {
                 { title: 'Libraries & Frameworks', items: ['React', 'Node.js', 'Flask', 'Vite', 'PyQt', 'MediaPipe', 'pandas', 'NumPy'] },
                 { title: 'Hardware & Tools', items: ['ESP32', 'Arduino', 'VS Code', 'Jupyter Notebook', 'Visual Studio'] }
               ].map((group, idx) => (
-                <div key={idx} className="bg-slate-800/40 border border-slate-800 rounded-xl p-5 space-y-3">
-                  <h3 className="text-sky-400 font-semibold text-sm">{group.title}</h3>
+                <div key={idx} className="bg-panel border border-line rounded-xl p-5 space-y-3">
+                  <h3 className="text-mist font-semibold text-sm">{group.title}</h3>
                   <div className="flex flex-wrap gap-2">
                     {group.items.map(skill => (
-                      <span key={skill} className="bg-slate-800 border border-slate-700/60 text-slate-300 text-xs px-2.5 py-1 rounded-md">
+                      <span key={skill} className="bg-page border border-line text-ink text-xs px-2.5 py-1 rounded-md">
                         {skill}
                       </span>
                     ))}
@@ -390,7 +400,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+      <footer className="border-t border-line py-6 text-center text-xs text-quiet">
         © 2026 Frank Yeh • Built with React, TypeScript & Tailwind CSS
       </footer>
     </div>

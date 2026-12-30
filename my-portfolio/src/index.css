@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+/* Storm tide palette. The three storm colours are fills for light text, too dark to be text on the page. */
+@theme {
+  --color-page: #141a2e;
+  --color-storm-blue: #34607a;
+  --color-storm-green: #2f6b5c;
+  --color-storm-purple: #593c78;
+
+  --color-panel: #1c243b;
+  --color-line: #323d59;
+  --color-ink: #e6eaf1;
+  --color-quiet: #a3adc0;
+  --color-mist: #a9bfcd;
+}
+
+html {
+  background: var(--color-page);
+}
